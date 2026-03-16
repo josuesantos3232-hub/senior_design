@@ -1,0 +1,13 @@
+<launch>
+  <!-- Load URDF into parameter server -->
+  <param name="robot_description" textfile="$(find hw2_urdf)/urdf/serial_chain.urdf"/>
+
+  <!-- Publish TF using robot_description + joint states -->
+  <node name="robot_state_publisher" pkg="robot_state_publisher" type="robot_state_publisher"/>
+
+  <!-- GUI sliders to move joints (including prismatic joint5) -->
+  <node name="joint_state_publisher_gui" pkg="joint_state_publisher_gui" type="joint_state_publisher_gui"/>
+
+  <!-- RViz -->
+  <node name="rviz" pkg="rviz" type="rviz"/>
+</launch>
