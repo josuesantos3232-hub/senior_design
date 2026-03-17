@@ -1,0 +1,14 @@
+<?xml version="1.0"?>
+<robot name="mesh_test">
+
+  <link name="base_link">
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <geometry>
+        <mesh filename="package://senior_design/meshes/Amazing Hand Parts - R-Palm_Shell.stl"
+              scale="0.001 0.001 0.001"/>
+      </geometry>
+    </visual>
+  </link>
+
+</robot>
