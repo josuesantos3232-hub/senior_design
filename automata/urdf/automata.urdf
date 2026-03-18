@@ -1,0 +1,231 @@
+<?xml version="1.0"?>
+<robot name="automata">
+
+  <material name="white">
+    <color rgba="0.97 0.97 0.97 1"/>
+  </material>
+
+  <material name="dark">
+    <color rgba="0.18 0.18 0.18 1"/>
+  </material>
+
+  <!-- BASE -->
+  <link name="base_link">
+    <visual>
+      <origin xyz="0 0 0.06"/>
+      <geometry>
+        <cylinder radius="0.09" length="0.12"/>
+      </geometry>
+      <material name="white"/>
+    </visual>
+  </link>
+
+  <!-- SHOULDER -->
+  <link name="link1">
+    <visual>
+      <origin xyz="0 0 0.18"/>
+      <geometry>
+        <box size="0.10 0.09 0.36"/>
+      </geometry>
+      <material name="white"/>
+    </visual>
+  </link>
+
+  <joint name="joint1_base_yaw" type="revolute">
+    <parent link="base_link"/>
+    <child link="link1"/>
+    <origin xyz="0 0 0.12"/>
+    <axis xyz="0 0 1"/>
+    <limit lower="-3.14" upper="3.14" effort="20" velocity="1"/>
+  </joint>
+
+  <!-- UPPER ARM -->
+  <link name="link2">
+    <visual>
+      <origin xyz="0 0 0.20"/>
+      <geometry>
+        <box size="0.08 0.06 0.40"/>
+      </geometry>
+      <material name="white"/>
+    </visual>
+  </link>
+
+  <joint name="joint2_shoulder_pitch" type="revolute">
+    <parent link="link1"/>
+    <child link="link2"/>
+    <origin xyz="0 0 0.36"/>
+    <axis xyz="0 1 0"/>
+    <limit lower="-1.57" upper="1.57" effort="20" velocity="1"/>
+  </joint>
+
+  <!-- ELBOW -->
+  <link name="link3">
+    <visual>
+      <origin xyz="0 0 0.18"/>
+      <geometry>
+        <box size="0.07 0.05 0.36"/>
+      </geometry>
+      <material name="white"/>
+    </visual>
+  </link>
+
+  <joint name="joint3_elbow_pitch" type="revolute">
+    <parent link="link2"/>
+    <child link="link3"/>
+    <origin xyz="0 0 0.40"/>
+    <axis xyz="0 1 0"/>
+    <limit lower="-1.57" upper="1.57" effort="20" velocity="1"/>
+  </joint>
+
+  <!-- WRIST -->
+  <link name="wrist_link">
+    <visual>
+      <origin xyz="0 0 0.08"/>
+      <geometry>
+        <box size="0.05 0.04 0.16"/>
+      </geometry>
+      <material name="white"/>
+    </visual>
+  </link>
+
+  <joint name="joint4_wrist_pitch" type="revolute">
+    <parent link="link3"/>
+    <child link="wrist_link"/>
+    <origin xyz="0 0 0.36"/>
+    <axis xyz="0 1 0"/>
+    <limit lower="-1.57" upper="1.57" effort="15" velocity="1"/>
+  </joint>
+
+    
+    <!-- ================= HAND / PALM ================= -->
+  <link name="palm_link">
+    <visual>
+      <origin xyz="0 0 0.025" rpy="0 0 0"/>
+      <geometry>
+        <box size="0.065 0.075 0.050"/>
+      </geometry>
+      <material name="white"/>
+    </visual>
+  </link>
+
+  <joint name="joint5_wrist_roll" type="revolute">
+    <parent link="wrist_link"/>
+    <child link="palm_link"/>
+    <origin xyz="0 0 0.16" rpy="0 0 0"/>
+    <axis xyz="0 0 1"/>
+    <limit lower="-3.14" upper="3.14" effort="10" velocity="1"/>
+  </joint>
+
+  <!-- top palm cover -->
+  <link name="palm_top_cover">
+    <visual>
+      <origin xyz="0 0 0.012" rpy="0.12 0 0"/>
+      <geometry>
+        <box size="0.067 0.077 0.024"/>
+      </geometry>
+      <material name="white"/>
+    </visual>
+  </link>
+
+  <joint name="palm_top_cover_joint" type="fixed">
+    <parent link="palm_link"/>
+    <child link="palm_top_cover"/>
+    <origin xyz="0 0 0.032" rpy="0 0 0"/>
+  </joint>
+
+  <!-- ================= INDEX ================= -->
+  <link name="index_finger">
+    <visual>
+      <origin xyz="0 0 0.055" rpy="0 0 0"/>
+      <geometry>
+        <box size="0.013 0.013 0.110"/>
+      </geometry>
+      <material name="white"/>
+    </visual>
+  </link>
+
+  <joint name="index_joint" type="revolute">
+    <parent link="palm_link"/>
+    <child link="index_finger"/>
+    <origin xyz="0.020 0.022 0.048" rpy="0 0 0"/>
+    <axis xyz="0 1 0"/>
+    <limit lower="-1.0" upper="0.3" effort="5" velocity="1"/>
+  </joint>
+
+  <!-- ================= MIDDLE ================= -->
+  <link name="middle_finger">
+    <visual>
+      <origin xyz="0 0 0.060" rpy="0 0 0"/>
+      <geometry>
+        <box size="0.013 0.013 0.120"/>
+      </geometry>
+      <material name="white"/>
+    </visual>
+  </link>
+
+  <joint name="middle_joint" type="revolute">
+    <parent link="palm_link"/>
+    <child link="middle_finger"/>
+    <origin xyz="0.000 0.000 0.050" rpy="0 0 0"/>
+    <axis xyz="0 1 0"/>
+    <limit lower="-1.0" upper="0.3" effort="5" velocity="1"/>
+  </joint>
+
+  <!-- ================= RING ================= -->
+  <link name="ring_finger">
+    <visual>
+      <origin xyz="0 0 0.055" rpy="0 0 0"/>
+      <geometry>
+        <box size="0.013 0.013 0.110"/>
+      </geometry>
+      <material name="white"/>
+    </visual>
+  </link>
+
+  <joint name="ring_joint" type="revolute">
+    <parent link="palm_link"/>
+    <child link="ring_finger"/>
+    <origin xyz="-0.020 -0.022 0.048" rpy="0 0 0"/>
+    <axis xyz="0 1 0"/>
+    <limit lower="-1.0" upper="0.3" effort="5" velocity="1"/>
+  </joint>
+
+  <!-- ================= THUMB BASE ================= -->
+  <link name="thumb_base">
+    <visual>
+      <origin xyz="0 0 0.012" rpy="0 0 0"/>
+      <geometry>
+        <box size="0.018 0.026 0.024"/>
+      </geometry>
+      <material name="white"/>
+    </visual>
+  </link>
+
+  <joint name="thumb_base_joint" type="fixed">
+    <parent link="palm_link"/>
+    <child link="thumb_base"/>
+    <origin xyz="-0.040 -0.028 0.018" rpy="0 0 -0.55"/>
+  </joint>
+
+  <!-- ================= THUMB ================= -->
+  <link name="thumb_finger">
+    <visual>
+      <origin xyz="0 0 0.048" rpy="0 0 0"/>
+      <geometry>
+        <box size="0.013 0.013 0.096"/>
+      </geometry>
+      <material name="white"/>
+    </visual>
+  </link>
+
+  <joint name="thumb_joint" type="revolute">
+    <parent link="thumb_base"/>
+    <child link="thumb_finger"/>
+    <origin xyz="0 0 0.030" rpy="1.57 0 0"/>
+    <axis xyz="0 1 0"/>
+    <limit lower="-0.7" upper="0.7" effort="5" velocity="1"/>
+  </joint>
+
+</robot> 
+
+

@@ -1,5 +1,5 @@
 cmake_minimum_required(VERSION 3.0.2)
-project(hw2_urdf)
+project(automata)
 
 ## Compile as C++11, supported in ROS Kinetic and newer
 # add_compile_options(-std=c++11)
@@ -8,8 +8,11 @@ project(hw2_urdf)
 ## if COMPONENTS list like find_package(catkin REQUIRED COMPONENTS xyz)
 ## is used, also find other catkin packages
 find_package(catkin REQUIRED COMPONENTS
-  joint_state_publisher_gui
+  joint_state_publisher
   robot_state_publisher
+  roscpp
+  rospy
+  rviz
   urdf
 )
 
@@ -104,8 +107,8 @@ find_package(catkin REQUIRED COMPONENTS
 ## DEPENDS: system dependencies of this project that dependent projects also need
 catkin_package(
 #  INCLUDE_DIRS include
-#  LIBRARIES hw2_urdf
-#  CATKIN_DEPENDS joint_state_publisher_gui robot_state_publisher urdf
+#  LIBRARIES automata
+#  CATKIN_DEPENDS joint_state_publisher robot_state_publisher roscpp rospy rviz urdf
 #  DEPENDS system_lib
 )
 
@@ -122,7 +125,7 @@ include_directories(
 
 ## Declare a C++ library
 # add_library(${PROJECT_NAME}
-#   src/${PROJECT_NAME}/hw2_urdf.cpp
+#   src/${PROJECT_NAME}/automata.cpp
 # )
 
 ## Add cmake target dependencies of the library
@@ -133,7 +136,7 @@ include_directories(
 ## Declare a C++ executable
 ## With catkin_make all packages are built within a single CMake context
 ## The recommended prefix ensures that target names across packages don't collide
-# add_executable(${PROJECT_NAME}_node src/hw2_urdf_node.cpp)
+# add_executable(${PROJECT_NAME}_node src/automata_node.cpp)
 
 ## Rename C++ executable without prefix
 ## The above recommended prefix causes long target names, the following renames the
@@ -197,7 +200,7 @@ include_directories(
 #############
 
 ## Add gtest based cpp test target and link libraries
-# catkin_add_gtest(${PROJECT_NAME}-test test/test_hw2_urdf.cpp)
+# catkin_add_gtest(${PROJECT_NAME}-test test/test_automata.cpp)
 # if(TARGET ${PROJECT_NAME}-test)
 #   target_link_libraries(${PROJECT_NAME}-test ${PROJECT_NAME})
 # endif()
