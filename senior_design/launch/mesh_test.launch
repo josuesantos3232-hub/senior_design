@@ -1,0 +1,7 @@
+<launch>
+  <param name="robot_description" textfile="$(find senior_design)/urdf/mesh_test.urdf"/>
+
+  <node pkg="robot_state_publisher" type="robot_state_publisher" name="robot_state_publisher"/>
+
+  <node pkg="rviz" type="rviz" name="rviz"/>
+</launch>
