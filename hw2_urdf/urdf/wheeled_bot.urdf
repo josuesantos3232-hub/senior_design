@@ -1,0 +1,104 @@
+<?xml version="1.0"?>
+<robot name="hw2_wheeled_robot">
+
+  <!-- ===== Base ===== -->
+  <!-- Dimensions from your picture:
+       body length = 120mm, body width = 115mm -->
+  <link name="base_link">
+    <visual>
+      <!-- put the box on top of the ground a bit -->
+      <origin xyz="0 0 0.03" rpy="0 0 0"/>
+      <geometry>
+        <box size="0.120 0.115 0.060"/>
+      </geometry>
+    </visual>
+  </link>
+
+  <!-- ===== Wheels ===== -->
+  <!-- Wheel diameter = 80mm => radius 0.04m
+       Wheel thickness = 30mm => length 0.03m
+       Default cylinder axis is Z, so rotate visual to look like a wheel -->
+  <link name="wheel_fl">
+    <visual>
+      <origin xyz="0 0 0" rpy="1.570796 0 0"/>
+      <geometry><cylinder radius="0.040" length="0.030"/></geometry>
+    </visual>
+  </link>
+
+  <link name="wheel_fr">
+    <visual>
+      <origin xyz="0 0 0" rpy="1.570796 0 0"/>
+      <geometry><cylinder radius="0.040" length="0.030"/></geometry>
+    </visual>
+  </link>
+
+  <link name="wheel_rl">
+    <visual>
+      <origin xyz="0 0 0" rpy="1.570796 0 0"/>
+      <geometry><cylinder radius="0.040" length="0.030"/></geometry>
+    </visual>
+  </link>
+
+  <link name="wheel_rr">
+    <visual>
+      <origin xyz="0 0 0" rpy="1.570796 0 0"/>
+      <geometry><cylinder radius="0.040" length="0.030"/></geometry>
+    </visual>
+  </link>
+
+  <!-- ===== Sensor (your choice) ===== -->
+  <!-- A small "lidar/camera" box on the front -->
+  <link name="front_sensor">
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <geometry><box size="0.040 0.030 0.030"/></geometry>
+    </visual>
+  </link>
+
+  <!-- ===== Wheel joints (ALL revolute) ===== -->
+  <!-- Place wheels near corners.
+       Half body length = 0.120/2 = 0.060
+       Half body width  = 0.115/2 = 0.0575
+       Add ~0.015m outward so overall matches ~140mm wheel-to-wheel -->
+  <!-- Wheel center height: radius = 0.040 -->
+  <joint name="joint_wheel_fl" type="revolute">
+    <parent link="base_link"/>
+    <child link="wheel_fl"/>
+    <origin xyz="0.060  0.0725 0.040" rpy="0 0 0"/>
+    <axis xyz="0 1 0"/>
+    <limit lower="-1000" upper="1000" effort="5" velocity="20"/>
+  </joint>
+
+  <joint name="joint_wheel_fr" type="revolute">
+    <parent link="base_link"/>
+    <child link="wheel_fr"/>
+    <origin xyz="0.060 -0.0725 0.040" rpy="0 0 0"/>
+    <axis xyz="0 1 0"/>
+    <limit lower="-1000" upper="1000" effort="5" velocity="20"/>
+  </joint>
+
+  <joint name="joint_wheel_rl" type="revolute">
+    <parent link="base_link"/>
+    <child link="wheel_rl"/>
+    <origin xyz="-0.060  0.0725 0.040" rpy="0 0 0"/>
+    <axis xyz="0 1 0"/>
+    <limit lower="-1000" upper="1000" effort="5" velocity="20"/>
+  </joint>
+
+  <joint name="joint_wheel_rr" type="revolute">
+    <parent link="base_link"/>
+    <child link="wheel_rr"/>
+    <origin xyz="-0.060 -0.0725 0.040" rpy="0 0 0"/>
+    <axis xyz="0 1 0"/>
+    <limit lower="-1000" upper="1000" effort="5" velocity="20"/>
+  </joint>
+
+  <!-- ===== Sensor joint (fixed) ===== -->
+  <!-- Put sensor on the FRONT (positive x) -->
+  <joint name="joint_front_sensor" type="fixed">
+    <parent link="base_link"/>
+    <child link="front_sensor"/>
+    <origin xyz="0.075 0 0.070" rpy="0 0 0"/>
+  </joint>
+
+</robot>
